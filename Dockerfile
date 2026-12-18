@@ -21,7 +21,9 @@ FROM dunglas/frankenphp:static-builder-musl-1.14.2 AS builder
 ARG PHP_VERSION=8.3.38
 
 WORKDIR /go/src/app
-RUN MIMALLOC=1 \
+RUN --mount=type=secret,id=GITHUB_TOKEN \
+    export GITHUB_TOKEN=$(cat /run/secrets/GITHUB_TOKEN) && \
+    MIMALLOC=1 \
     PHP_VERSION=${PHP_VERSION} \
     PHP_EXTENSIONS=amqp,ast,bcmath,brotli,bz2,ctype,curl,dom,fileinfo,filter,gd,gettext,iconv,intl,ldap,lz4,mbregex,mbstring,mysqli,mysqlnd,opcache,openssl,password-argon2,parallel,pcntl,pdo,pdo_mysql,pdo_sqlite,phar,posix,readline,redis,session,shmop,simplexml,sockets,sodium,sqlite3,ssh2,sysvmsg,sysvsem,sysvshm,tokenizer,xml,xmlreader,xmlwriter,xsl,xz,zip,zlib,zstd \
     ./build-static.sh

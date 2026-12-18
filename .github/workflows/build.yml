@@ -46,6 +46,8 @@ jobs:
           context: .
           push: true
           target: static
+          secrets: |
+            GITHUB_TOKEN=${{ secrets.GITHUB_TOKEN }}
           tags: |
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-static:latest
             ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}-static:${{ github.ref_name }}
